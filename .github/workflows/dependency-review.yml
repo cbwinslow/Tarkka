@@ -27,7 +27,7 @@ jobs:
 
       - name: Submit PR base uv.lock dependencies
         if: ${{ github.event_name == 'pull_request' }}
-        uses: advanced-security/component-detection-dependency-submission-action@b282c67b1008fde9b60da4bdfcd8849613e293b2 # v0.1.6
+        uses: advanced-security/component-detection-dependency-submission-action@a02aeda7a175ad4dd38a13c4d3ff2df9da8f2cf0 # v0.2.0
         with:
           detectorArgs: "UvLock=EnableIfDefaultOff"
           snapshot-sha: ${{ github.event.pull_request.base.sha }}
@@ -43,7 +43,7 @@ jobs:
 
       - name: Submit PR head uv.lock dependencies
         if: ${{ github.event_name == 'pull_request' }}
-        uses: advanced-security/component-detection-dependency-submission-action@b282c67b1008fde9b60da4bdfcd8849613e293b2 # v0.1.6
+        uses: advanced-security/component-detection-dependency-submission-action@a02aeda7a175ad4dd38a13c4d3ff2df9da8f2cf0 # v0.2.0
         with:
           detectorArgs: "UvLock=EnableIfDefaultOff"
           snapshot-sha: ${{ github.event.pull_request.head.sha }}
@@ -58,7 +58,7 @@ jobs:
 
       - name: Submit pushed main uv.lock dependencies
         if: ${{ github.event_name == 'push' }}
-        uses: advanced-security/component-detection-dependency-submission-action@b282c67b1008fde9b60da4bdfcd8849613e293b2 # v0.1.6
+        uses: advanced-security/component-detection-dependency-submission-action@a02aeda7a175ad4dd38a13c4d3ff2df9da8f2cf0 # v0.2.0
         with:
           detectorArgs: "UvLock=EnableIfDefaultOff"
           snapshot-sha: ${{ github.sha }}
@@ -78,6 +78,6 @@ jobs:
       contents: read
     steps:
       - name: Review dependency changes
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: moderate
